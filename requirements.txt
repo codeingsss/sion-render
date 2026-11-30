@@ -1,0 +1,6 @@
+discord.py>=2.7.1
+requests>=2.31
+PyQt6>=6.6
+aiohttp>=3.9.5
+paramiko>=3.4
+pyfiglet>=1.0.2
