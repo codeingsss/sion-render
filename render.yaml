@@ -1,0 +1,107 @@
+services:
+  - type: web
+    name: sion-web-panel
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: python web_ssh_panel.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: GITHUB_OWNER
+        value: unji2009
+      - key: REPO_PAT
+        sync: false
+      - key: SION_API_KEY
+        sync: false
+      - key: SION_API_URL
+        value: https://sion-sms-api-1.onrender.com
+      - key: SION_API_REPOS
+        value: https://sion-sms-api-1.onrender.com,https://sion-sms-api-2.onrender.com,https://sion-sms-api-3.onrender.com
+      - key: SION_SSH_WEB
+        value: https://sion-web-panel.onrender.com
+
+  - type: web
+    name: sion-sms-api-1
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: python api_server.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: SION_API_KEY
+        sync: false
+      - key: SION_API_REGION
+        value: APAC-1
+      - key: SION_API_HOST
+        value: 0.0.0.0
+      - key: SION_API_PORT
+        value: 10000
+
+  - type: web
+    name: sion-sms-api-2
+    runtime: python
+    plan: free
+    region: oregon
+    buildCommand: pip install -r requirements.txt
+    startCommand: python api_server.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: SION_API_KEY
+        sync: false
+      - key: SION_API_REGION
+        value: US-1
+      - key: SION_API_HOST
+        value: 0.0.0.0
+      - key: SION_API_PORT
+        value: 10000
+
+  - type: web
+    name: sion-sms-api-3
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: python api_server.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: SION_API_KEY
+        sync: false
+      - key: SION_API_REGION
+        value: EU-1
+      - key: SION_API_HOST
+        value: 0.0.0.0
+      - key: SION_API_PORT
+        value: 10000
+
+  - type: worker
+    name: sion-discord-bot
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: python tier_bot.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: GITHUB_OWNER
+        value: unji2009
+      - key: REPO_PAT
+        sync: false
+      - key: SION_API_KEY
+        sync: false
+      - key: SION_API_URL
+        value: https://sion-sms-api-1.onrender.com
+      - key: SION_API_REPOS
+        value: https://sion-sms-api-1.onrender.com,https://sion-sms-api-2.onrender.com,https://sion-sms-api-3.onrender.com
+      - key: SION_SSH_REPO
+        value: unji2009/sion-ssh-c2
+      - key: SION_SSH_WEB
+        value: https://sion-web-panel.onrender.com
